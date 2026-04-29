@@ -1,0 +1,33 @@
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+  margin-top: 12rpx;
+}
+.device-icon { font-size: 60rpx; width: 100rpx; text-align: center; }
+.ml-12 { margin-left: 12rpx; }
+.device-name { font-size: 32rpx; font-weight: 600; }
+
+.tips-box {
+  background: var(--primary-light);
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+.tips-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 12rpx;
+}
+.tip-item {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.rule-item {
+  font-size: 28rpx;
+  line-height: 2;
+  color: var(--text-secondary);
+  padding: 6rpx 0;
+}

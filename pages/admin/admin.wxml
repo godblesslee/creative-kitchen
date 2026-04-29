@@ -1,0 +1,118 @@
+<view class="container">
+  <view wx:if="{{!isAdmin}}" class="empty">加载中...</view>
+
+  <block wx:else>
+    <view class="tab-bar flex-row">
+      <view class="tab-item {{activeTab === 'bookings' ? 'tab-active' : ''}}" data-tab="bookings" bindtap="onTabChange">预约管理</view>
+      <view class="tab-item {{activeTab === 'users' ? 'tab-active' : ''}}" data-tab="users" bindtap="onTabChange">用户管理</view>
+      <view class="tab-item {{activeTab === 'devices' ? 'tab-active' : ''}}" data-tab="devices" bindtap="onTabChange">设备管理</view>
+      <view class="tab-item {{activeTab === 'config' ? 'tab-active' : ''}}" data-tab="config" bindtap="onTabChange">参数配置</view>
+    </view>
+
+    <!-- 预约管理 -->
+    <view wx:if="{{activeTab === 'bookings'}}">
+      <view wx:for="{{bookings}}" wx:key="id" class="card booking-card">
+        <view class="flex-row">
+          <view class="flex-1">
+            <view class="booking-device">{{item.deviceName}}</view>
+            <view class="text-secondary">{{item.nickname}} | {{item.date}} {{item.start_time}}-{{item.end_time}}</view>
+          </view>
+          <view class="text-muted">{{item.statusText}}</view>
+        </view>
+        <button
+          wx:if="{{item.status === 1}}"
+          class="btn btn-danger mt-12"
+          style="font-size:24rpx; padding:8rpx 24rpx"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          data-device="{{item.deviceName}}"
+          data-date="{{item.date}}"
+          data-start="{{item.start_time}}"
+          data-end="{{item.end_time}}"
+          bindtap="onForceCancel"
+        >强制取消</button>
+      </view>
+      <view wx:if="{{bookings.length === 0}}" class="empty">暂无预约记录</view>
+    </view>
+
+    <!-- 用户管理 -->
+    <view wx:if="{{activeTab === 'users'}}">
+      <view wx:for="{{users}}" wx:key="id" class="card user-card">
+        <view class="flex-row">
+          <image class="user-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+          <view class="flex-1 ml-12">
+            <view class="user-name">{{item.nickname}}</view>
+            <view class="text-muted" style="font-size:24rpx">{{item.role === 1 ? '管理员' : '普通用户'}}</view>
+            <view wx:if="{{item.ban_status > 0}}" class="ban-badge">
+              {{item.ban_status === 1 ? '临时封禁至 ' + item.ban_until : '永久封禁'}}
+            </view>
+          </view>
+          <block wx:if="{{item.role !== 1}}">
+            <button wx:if="{{item.ban_status === 0}}" class="btn btn-danger" style="font-size:24rpx; padding:8rpx 24rpx" data-id="{{item.id}}" data-name="{{item.nickname}}" bindtap="onBanTap">封禁</button>
+            <button wx:else class="btn btn-outline" style="font-size:24rpx; padding:8rpx 24rpx" data-id="{{item.id}}" bindtap="onUnbanTap">解封</button>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 设备管理 -->
+    <view wx:if="{{activeTab === 'devices'}}">
+      <view wx:for="{{devices}}" wx:key="id" class="card">
+        <view class="flex-row">
+          <view class="flex-1">
+            <view class="device-name">{{item.name}}</view>
+            <view class="text-muted">{{item.description}}</view>
+          </view>
+          <button
+            class="btn {{item.status === 1 ? 'btn-danger' : 'btn-primary'}}"
+            style="font-size:24rpx; padding:8rpx 24rpx"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+            data-status="{{item.status}}"
+            bindtap="onToggleMaintenance"
+          >{{item.status === 1 ? '标记维护' : '恢复可用'}}</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 参数配置 -->
+    <view wx:if="{{activeTab === 'config'}}" class="card">
+      <view class="config-item">
+        <view class="config-label">单次最大时长（小时）</view>
+        <input class="config-input" type="digit" value="{{config.max_duration}}" data-key="max_duration" bindinput="onConfigChange" />
+      </view>
+      <view class="config-item">
+        <view class="config-label">单日最大预约次数</view>
+        <input class="config-input" type="number" value="{{config.max_daily}}" data-key="max_daily" bindinput="onConfigChange" />
+      </view>
+      <view class="config-item">
+        <view class="config-label">预约窗口（天）</view>
+        <input class="config-input" type="number" value="{{config.booking_window}}" data-key="booking_window" bindinput="onConfigChange" />
+      </view>
+      <view class="config-item">
+        <view class="config-label">时段粒度（分钟）</view>
+        <input class="config-input" type="number" value="{{config.slot_minutes}}" data-key="slot_minutes" bindinput="onConfigChange" />
+      </view>
+      <button class="btn btn-primary btn-full mt-24" bindtap="onSaveConfig">保存配置</button>
+    </view>
+  </block>
+</view>
+
+<!-- 封禁弹窗 -->
+<view wx:if="{{showBanModal}}" class="modal-mask" bindtap="closeBanModal">
+  <view class="modal-content" catchtap>
+    <view class="modal-title">封禁用户：{{banTargetName}}</view>
+    <view class="flex-row gap-12 mt-24">
+      <view class="ban-type-btn {{banType === 1 ? 'ban-active' : ''}}" data-type="1" bindtap="onBanTypeChange">临时封禁</view>
+      <view class="ban-type-btn {{banType === 2 ? 'ban-active' : ''}}" data-type="2" bindtap="onBanTypeChange">永久封禁</view>
+    </view>
+    <view wx:if="{{banType === 1}}" class="mt-24">
+      <view class="text-secondary">封禁天数</view>
+      <input class="config-input" type="number" value="{{banDays}}" bindinput="onBanDaysInput" />
+    </view>
+    <view class="flex-row mt-24" style="justify-content:flex-end; gap:24rpx">
+      <button class="btn btn-outline" bindtap="closeBanModal">取消</button>
+      <button class="btn btn-danger" bindtap="onBanConfirm">确认封禁</button>
+    </view>
+  </view>
+</view>

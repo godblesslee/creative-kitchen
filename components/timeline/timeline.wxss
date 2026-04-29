@@ -1,0 +1,17 @@
+.timeline-scroll { overflow-x: auto; white-space: nowrap; padding: 8rpx 0; }
+.timeline-row { display: inline-flex; gap: 8rpx; }
+
+.slot {
+  min-width: 110rpx;
+  padding: 14rpx 10rpx;
+  border-radius: 10rpx;
+  text-align: center;
+  font-size: 22rpx;
+  transition: all 0.2s;
+}
+.slot-free { background: #e6f7e9; border: 2rpx solid var(--success); color: var(--success); }
+.slot-taken { background: #fff2f0; border: 2rpx solid var(--danger); color: var(--danger); }
+.slot-mine { background: #e6f4ff; border: 2rpx solid #1677ff; color: #1677ff; }
+.slot-selected { background: var(--primary); border-color: var(--primary); color: #fff; transform: scale(1.05); }
+.slot-time { font-weight: 600; }
+.slot-user { font-size: 20rpx; margin-top: 4rpx; overflow: hidden; text-overflow: ellipsis; max-width: 100rpx; }

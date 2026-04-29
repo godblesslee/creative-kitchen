@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="card">
+    <view class="book-header">
+      <view class="device-name">{{deviceName}}</view>
+      <view class="text-secondary">{{date}}</view>
+    </view>
+    <view class="text-secondary mt-12">今日已预约 {{myBookingsToday}} 次</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">选择开始时间</view>
+    <view class="timeline-scroll" scroll-x>
+      <view class="timeline-row">
+        <block wx:for="{{slots}}" wx:key="time">
+          <view
+            class="slot {{item.isMy ? 'slot-mine' : ''}} {{item.available ? 'slot-free' : 'slot-taken'}} {{selectedStart === item.time ? 'slot-selected' : ''}} {{!item.available ? 'slot-disabled' : ''}}"
+            data-time="{{item.time}}"
+            bindtap="onSlotTap"
+          >
+            <view class="slot-time">{{item.time}}</view>
+            <view wx:if="{{item.takenBy}}" class="slot-user">{{item.takenBy}}</view>
+            <view wx:elif="{{item.maintenance}}" class="slot-user">维护</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:if="{{slots.length === 0}}" class="text-center text-muted" style="padding:40rpx 0">暂无时段数据</view>
+  </view>
+
+  <view class="card" wx:if="{{selectedStart}}">
+    <view class="section-title">选择使用时长</view>
+    <view class="duration-display">
+      <view class="duration-label">开始: {{selectedStart}}</view>
+      <view class="duration-label">结束: {{selectedStart}} + {{duration}}h</view>
+    </view>
+    <slider
+      class="duration-slider"
+      min="{{minDuration}}"
+      max="{{maxDuration}}"
+      step="{{minDuration}}"
+      value="{{duration}}"
+      show-value
+      bindchange="onDurationChange"
+      block-size="24"
+    />
+    <view class="duration-marks flex-row">
+      <block wx:for="{{[0.5, 1, 1.5, 2]}}" wx:key="*this">
+        <text wx:if="{{item <= maxDuration}}" class="mark-item">{{item}}h</text>
+      </block>
+    </view>
+  </view>
+
+  <view wx:if="{{errorMsg}}" class="error-msg">{{errorMsg}}</view>
+
+  <button
+    class="btn btn-primary btn-full mt-24"
+    disabled="{{!canBook || submitting}}"
+    bindtap="onSubmit"
+  >{{submitting ? '提交中...' : '确认预约'}}</button>
+</view>

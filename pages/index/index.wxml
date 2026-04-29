@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="date-bar flex-row">
+    <view class="date-arrow" bindtap="onPrevDay">◀</view>
+    <view class="date-text">{{selectedDate}}</view>
+    <view class="date-arrow" bindtap="onNextDay">▶</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:for="{{devices}}" wx:key="id" class="card device-card">
+    <view class="flex-row">
+      <view class="flex-1">
+        <view class="device-name">{{item.name}}</view>
+        <view class="device-desc text-secondary">{{item.description}}</view>
+      </view>
+      <view class="device-status status-{{item.status}}">
+        {{item.status === 1 ? '可用' : '维护中'}}
+      </view>
+    </view>
+
+    <view wx:if="{{item.status === 1}}" class="device-summary mt-24">
+      <view wx:if="{{item.todayBookings && item.todayBookings.length > 0}}" class="flex-col gap-12">
+        <view class="text-secondary">今日已预约：</view>
+        <view wx:for="{{item.todayBookings}}" wx:key="id" wx:for-item="bk" class="booking-tag">
+          {{bk.start_time}}-{{bk.end_time}} {{bk.nickname}}
+        </view>
+      </view>
+      <view wx:else class="text-secondary">今日暂无预约</view>
+    </view>
+
+    <button
+      wx:if="{{item.status === 1}}"
+      class="btn btn-primary mt-24"
+      data-id="{{item.id}}"
+      bindtap="onBookTap"
+    >立即预约</button>
+    <view wx:else class="btn btn-outline mt-24 text-center" style="opacity:0.4">设备维护中</view>
+  </view>
+
+  <view wx:if="{{!loading && devices.length === 0}}" class="empty">
+    暂无设备
+  </view>
+</view>

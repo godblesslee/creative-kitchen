@@ -1,0 +1,18 @@
+<view class="timeline-scroll" scroll-x>
+  <view class="timeline-row">
+    <block wx:for="{{slots}}" wx:key="time">
+      <view
+        class="slot
+          {{item.available ? 'slot-free' : 'slot-taken'}}
+          {{item.isMy ? 'slot-mine' : ''}}
+          {{selectedStart === item.time ? 'slot-selected' : ''}}"
+        data-time="{{item.time}}"
+        bindtap="onSlotTap"
+      >
+        <view class="slot-time">{{item.time}}</view>
+        <view wx:if="{{item.takenBy}}" class="slot-user">{{item.takenBy}}</view>
+        <view wx:elif="{{item.maintenance}}" class="slot-user">维护</view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+# 微信小程序云开发
+node_modules/
+.DS_Store
+
+# 云函数 node_modules（云端自动安装）
+cloudfunctions/*/node_modules/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 敏感信息（环境 ID 等不要提交）
+*.local

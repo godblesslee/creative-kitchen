@@ -1,0 +1,23 @@
+.booking-device { font-size: 32rpx; font-weight: 600; }
+.booking-time {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 8rpx;
+}
+.booking-status {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+.status-upcoming { background: #e6f4ff; color: #1677ff; }
+.status-active { background: #e6f7e9; color: var(--success); }
+.status-expired { background: var(--bg); color: var(--text-muted); }
+.status-canceled { background: #fff2f0; color: var(--danger); }
+
+.loading, .empty {
+  text-align: center;
+  padding: 160rpx 0;
+  color: var(--text-muted);
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
